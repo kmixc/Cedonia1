@@ -5,54 +5,54 @@ import Logo from "../img/Cedonia_white.png"
 
 export default function Footer() {
     return (
-        <div>
-            <nav class="bg-black text-white px-2 pt-10 pb-5 tracking-tight ">
-                <div class="container flex justify-between mx-auto">
+        <footer className="bg-zinc-950 text-white">
+            <nav className="px-4 py-12 sm:px-6 lg:px-8">
+                <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.2fr_1fr_auto] lg:items-start">
                     <div className='flex flex-col items-start'>
-                        <span class="text-3xl tracking-tight font-bold">Cedonia</span>
-                        <span class="text-m tracking-tight text-sm">Custom machining and project management since 1996</span>
-                        <img src={Logo} alt="Logo" width="200px" className='my-4' />
+                        <span className="text-3xl font-bold tracking-tight">Cedonia</span>
+                        <span className="mt-2 max-w-sm text-sm leading-6 text-zinc-400">Custom machining and project management since 1996</span>
+                        <img src={Logo} alt="Logo" width="200px" className='mt-6' />
                     </div>
                     <div>
-                        <div className='flex items-start flex-col justify-center'>
-                            <div className='flex items-center text-sm'>
-                                <AiOutlineMail size={"2em"} />
-                                <p className='m-1' target="social" href="#">
+                        <div className='flex flex-col gap-4'>
+                            <div className='flex items-start gap-3 text-sm leading-6 text-zinc-300'>
+                                <AiOutlineHome className='mt-1 shrink-0 text-red-500' size={"1.5em"} />
+                                <p>
                                     Meet Us:
                                     2405 Lucknow Drive,
                                     Mississauga, On, L5S 1H9
                                 </p>
                             </div>
-                            <div className='flex items-center text-sm'>
-                                <AiOutlineHome size={"2em"} />
-                                <p className='m-1' target="social" href="#">
+                            <div className='flex items-center gap-3 text-sm text-zinc-300'>
+                                <AiOutlinePhone className='text-red-500' size={"1.5em"} />
+                                <p>
                                     Call Us:
                                 </p>
-                                <a href="tel:905-564-2033" className='text-red-500 underline hover:text-red-700'>
+                                <a href="tel:905-564-2033" className='text-white transition hover:text-red-400'>
                                     905-564-2033
                                 </a>
                             </div>
-                            <div className='flex items-center text-sm'>
-                                <AiOutlinePhone size={"2em"} />
-                                <p className='m-1' target="social" href="#">
+                            <div className='flex items-center gap-3 text-sm text-zinc-300'>
+                                <AiOutlineMail className='text-red-500' size={"1.5em"} />
+                                <p>
                                     Mail Us:
                                 </p>
-                                <a href="mailto:inquiries@cedonia.ca" className='text-red-500 underline '>
+                                <a href="mailto:inquiries@cedonia.ca" className='text-white transition hover:text-red-400'>
                                     inquiries@cedonia.ca
                                 </a>
                             </div>
                         </div>
                     </div>
                     <div className='font-bold'>
-                        <div className='flex items-center sm:flex-row flex-col justify-center'>
-                            <a className='m-1 rounded hover:bg-red-500' target="social" href="#"><RiInstagramFill size={"2em"} /></a>
-                            <a className='m-1 rounded hover:bg-red-500' target="social" href="#"><RiTwitterFill size={"2em"} /></a>
-                            <a className='m-1 rounded hover:bg-red-500' target="social" href="#"><RiYoutubeFill size={"2em"} /></a>
+                        <div className='flex items-center gap-2'>
+                            <button className='rounded-md border border-white/10 p-3 text-zinc-300 transition hover:-translate-y-0.5 hover:border-red-500 hover:bg-red-600 hover:text-white' type="button" aria-label="Instagram"><RiInstagramFill size={"1.5em"} /></button>
+                            <button className='rounded-md border border-white/10 p-3 text-zinc-300 transition hover:-translate-y-0.5 hover:border-red-500 hover:bg-red-600 hover:text-white' type="button" aria-label="Twitter"><RiTwitterFill size={"1.5em"} /></button>
+                            <button className='rounded-md border border-white/10 p-3 text-zinc-300 transition hover:-translate-y-0.5 hover:border-red-500 hover:bg-red-600 hover:text-white' type="button" aria-label="YouTube"><RiYoutubeFill size={"1.5em"} /></button>
                         </div>
                     </div>
                 </div>
-                <p className='text-center text-sm mt-16 text-gray-400 rounded font-bold'>© Copyright Cedonia INC All rights reserved.</p>
+                <p className='mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-center text-sm font-bold text-zinc-500'>Copyright Cedonia INC All rights reserved.</p>
             </nav>
-        </div>
+        </footer>
     )
 }

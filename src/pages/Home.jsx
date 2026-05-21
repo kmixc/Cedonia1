@@ -5,18 +5,19 @@ import { Link } from "react-router-dom";
 
 export default function Home() {
     return (
-        <div className="isolate bg-white ">
+        <div className="isolate bg-zinc-50 text-zinc-900">
             <main>
-                <div className="relative h-screen">
-                    <div className='flex absolute z-[-60] overflow-hidden'>
-                        <video autoplay="autoplay" loop="loop" muted defaultMuted playsInline style={{ maxWidth: "1000%" }} id='myVideo'>
+                <div className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-zinc-950">
+                    <div className='absolute inset-0 z-0 overflow-hidden opacity-75'>
+                        <video className='h-full w-full object-cover' autoPlay loop muted defaultMuted playsInline>
                             <source src={Video}></source>
                         </video>
                     </div>
-                    <div className="mx-auto max-w-3xl pb-32 pt-60 sm:pb-40 drop">
-                        <div>
+                    <div className='absolute inset-0 z-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/45 to-zinc-950/85' />
+                    <div className="relative z-10 mx-auto flex min-h-[calc(100vh-5rem)] max-w-4xl items-center px-4 py-24 sm:px-6 lg:px-8">
+                        <div className='w-full'>
                             <div className="hidden sm:mb-4 sm:flex sm:justify-center">
-                                <div className="relative overflow-hidden rounded-full py-1.5 px-4 text-sm leading-6 text-white ring-1 ring-white hover:ring-red-500 hover:text-white transition">
+                                <div className="relative overflow-hidden rounded-full bg-white/10 py-1.5 px-4 text-sm leading-6 text-white ring-1 ring-white/20 backdrop-blur transition hover:ring-red-500">
                                     <span className="text-white">
                                         Learn more about us here. {' '}
                                         <a href="/about" className="font-semibold text-red-500">
@@ -27,18 +28,18 @@ export default function Home() {
                                 </div>
                             </div>
                             <div>
-                                <h1 className="text-white text-5xl font-bold tracking-tight text-center sm:text-7xl">
+                                <h1 className="text-center text-5xl font-extrabold tracking-tight text-white sm:text-7xl">
                                     Welcome to Cedonia
                                 </h1>
-                                <h2 className="text-2xl font-bold tracking-tight text-center sm:text-2xl p-2 text-red-600">Experts in Custom Project Management and CNC Machining. </h2>
-                                <p className=" text-lg leading-8 text-white p-2 text-center">
+                                <h2 className="p-2 text-center text-2xl font-bold tracking-tight text-red-500 sm:text-2xl">Experts in Custom Project Management and CNC Machining. </h2>
+                                <p className="mx-auto max-w-3xl p-2 text-center text-lg leading-8 text-zinc-100">
                                     Based in Ontario, Canada, Cedonia has been in the business of custom machining and project management since 1996.
                                     We have been serving a large base of multi-industry clients, including several players in the automotive, aerospace, nuclear, military, pharmaceutical, mining and construction space.
                                 </p>
-                                <div className="mt-8 flex gap-x-4 justify-center">
+                                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                                     <a
                                         href="/services"
-                                        className="inline-block rounded-lg bg-red-600 px-4 py-1.5 text-base font-semibold leading-7 text-white shadow-sm ring-1 ring-red-600 hover:bg-red-700 hover:ring-red-700"
+                                        className="inline-flex items-center justify-center rounded-md bg-red-600 px-6 py-3 text-base font-semibold leading-7 text-white shadow-sm shadow-red-900/10 transition duration-200 hover:-translate-y-0.5 hover:bg-red-700 hover:shadow-lg hover:shadow-red-900/15"
                                     >
                                         Services
                                         <span aria-hidden="true">
@@ -47,7 +48,7 @@ export default function Home() {
                                     </a>
                                     <a
                                         href="/contact"
-                                        className="inline-block rounded-lg px-4 py-1.5 text-base font-semibold leading-7 text-white ring-1 ring-white hover:ring-red-500 hover:text-white transition"
+                                        className="inline-flex items-center justify-center rounded-md border border-white/30 bg-white/10 px-6 py-3 text-base font-semibold leading-7 text-white backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-red-400 hover:text-white hover:shadow-lg hover:shadow-zinc-950/20"
                                     >
                                         Get a Quote
                                         <span aria-hidden="true">
@@ -61,17 +62,17 @@ export default function Home() {
                 </div>
             </main >
 
-            <div class="p-16 px-6 mx-auto bg-zinc-100">
+            <div class="mx-auto bg-white px-6 py-16">
                 <div class="mb-16 text-center">
-                    <h2 class="text-base font-semibold tracking-wide text-red-600 uppercase">
+                    <h2 class="text-sm font-semibold tracking-[0.24em] text-red-600 uppercase">
                         Cedonia
                     </h2>
-                    <p class="mt-2 text-3xl font-extrabold leading-8 tracking-tight text-zinc-900 sm:text-4xl">
+                    <p class="mt-3 text-4xl font-extrabold leading-10 tracking-tight text-zinc-950 sm:text-5xl">
                         Our Services
                     </p>
                 </div>
-                <div class="flex flex-wrap my-12">
-                    <div class="w-full p-8 border-b md:w-1/2 md:border-r lg:w-1/3">
+                <div class="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    <div class="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/10">
                         <div class="flex items-center mb-6">
                             <FaCogs size={"2em"} className="text-red-500" />
                             <div class="ml-4 font-semibold text-zinc-900 text-xl">
@@ -82,7 +83,7 @@ export default function Home() {
                             Cedonia has been in the business of custom machining since 1996. We have the capabilities.
                         </p>
                     </div>
-                    <div class="w-full p-8 border-b md:w-1/2 lg:w-1/3 lg:border-r">
+                    <div class="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/10">
                         <div class="flex items-center mb-6">
                             <FaUserAlt size={"2em"} className="text-red-500" />
 
@@ -94,7 +95,7 @@ export default function Home() {
                             With the latest, future-ready machines and over 240 years of collective experience and technical expertise.
                         </p>
                     </div>
-                    <div class="w-full p-8 border-b md:w-1/2 md:border-r lg:w-1/3 lg:border-r-0">
+                    <div class="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/10">
                         <div class="flex items-center mb-6">
                             <FaTools size={"2em"} className="text-red-500" />
 
@@ -106,7 +107,7 @@ export default function Home() {
                             We have successfully worked with a variety of materials.
                         </p>
                     </div>
-                    <div class="w-full p-8 border-b md:w-1/2 lg:w-1/3 lg:border-r lg:border-b-0">
+                    <div class="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/10">
                         <div class="flex items-center mb-6">
                             <FaCertificate size={"2em"} className="text-red-500" />
 
@@ -118,7 +119,7 @@ export default function Home() {
                             When it comes to machining and fabrication, both, quality and precision are paramount.
                         </p>
                     </div>
-                    <div class="w-full p-8 border-b md:w-1/2 md:border-r md:border-b-0 lg:w-1/3 lg:border-b-0">
+                    <div class="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/10">
                         <div class="flex items-center mb-6">
                             <FaRocket size={"2em"} className="text-red-500" />
 
@@ -130,7 +131,7 @@ export default function Home() {
                             While we deliver standard requirements in 1 to 4 weeks based on the nature of the project.
                         </p>
                     </div>
-                    <div class="w-full p-8 md:w-1/2 lg:w-1/3">
+                    <div class="rounded-lg border border-zinc-200 bg-white p-8 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-red-100 hover:shadow-xl hover:shadow-zinc-900/10">
                         <div class="flex items-center mb-6">
                             <FaHandshake size={"2em"} className="text-red-500" />
 
@@ -161,10 +162,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Nuclear power
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Candu Energy Inc</p>
                             </div>
@@ -177,10 +178,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Aircraft modifiers to the world
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Field Aviation</p>
                             </div>
@@ -193,10 +194,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Leading provider of aircraft insurance
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Global Aerospace</p>
                             </div>
@@ -212,10 +213,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Provincial electricity provider for Ontario
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Ontario Power Generation</p>
                             </div>
@@ -231,10 +232,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Canadian parts manufacturer for automakers
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Magna International Inc</p>
                             </div>
@@ -247,10 +248,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Expertise and patented technology-driven solutions
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Pure Technologies</p>
                             </div>
@@ -263,10 +264,10 @@ export default function Home() {
                                     />
                                 </div>
                                 <h3 className="mt-6 text-sm text-zinc-500">
-                                    <a>
+                                    <span>
                                         <span className="absolute inset-0" />
                                         Inspection and industrial services specialist
-                                    </a>
+                                    </span>
                                 </h3>
                                 <p className="text-base font-semibold text-zinc-900">Intero Integrity Services</p>
                             </div>
