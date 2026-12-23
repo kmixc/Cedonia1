@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Cedonia — Get a Machining Quote, Mississauga</title>
+<meta name="description" content="Speak with Cedonia about custom machining. Call 905-564-2033, email inquiries@cedonia.ca, or visit 2405 Lucknow Drive, Mississauga, ON.">
+<link rel="icon" href="/assets/gear.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // "motion" switches on the animated version; without it (no script,
+  // reduced motion, or the libraries failing to load) the page is static.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const root = document.documentElement;
+    root.classList.add('motion');
+    // Arriving from another page of the site: the panel is still covering.
+    try { if (sessionStorage.getItem('ced-nav')) { root.classList.add('arriving'); sessionStorage.removeItem('ced-nav'); } } catch {}
+    window.__cedFallback = setTimeout(() => root.classList.remove('motion', 'arriving'), 6000);
+  }
+</script>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="3.2"/></symbol>
+</svg>
+<div class="wipe" id="wipe" aria-hidden="true"><img src="/assets/gear.png" alt=""></div>
+
+<header class="top" id="top">
+  <a class="mark" href="/" aria-label="Cedonia home"><img src="/assets/gear.png" alt=""></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/about">About</a>
+    <a href="/services">Services</a>
+    <a href="/quality">Quality</a>
+    <a href="/contact" aria-current="page">Contact</a>
+    <a class="nav__quote" href="/contact#form">Get a quote</a>
+  </nav>
+  <a class="btn btn--glass top__cta" href="/contact#form"><span class="roll"><span data-text="Get a quote">Get a quote</span></span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+</header>
+
+<main id="main">
+
+  <section class="phero" aria-labelledby="page-title">
+    <div class="phero__frame">
+      <div class="phero__media"><img src="/assets/contact.jpg" alt=""></div>
+      <p class="eyebrow mono">Contact us</p>
+      <h1 class="display" id="page-title"><span class="mask"><span class="line">Start a</span></span><span class="mask"><span class="line">conversation.</span></span></h1>
+      <div class="phero__row">
+        <p class="phero__lede">Speak with our team about custom machining, project requirements, and how Cedonia can support your next build.</p>
+        <p class="crumbs mono"><a href="/">Cedonia</a><span aria-hidden="true">/</span><span>Contact</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="How to reach us">
+    <div class="reach">
+      <div>
+        <div class="clinks">
+          <a href="tel:+19055642033"><strong>905-564-2033</strong><span class="mono">Call <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <a href="mailto:inquiries@cedonia.ca"><strong>inquiries@cedonia.ca</strong><span class="mono">Email <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <a href="https://maps.google.com/?q=2405+Lucknow+Dr,+Mississauga,+ON+L5S+1H9" target="_blank" rel="noopener"><strong>2405 Lucknow Drive, Mississauga, ON L5S 1H9</strong><span class="mono">Directions <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <p class="reach__note">Our machines and staff are available to you 24/7. Standard requirements ship in 1 to 4 weeks, and we take on rush jobs when possible.</p>
+      </div>
+      <div class="formcard reveal" id="form">
+        <h2>Request a quote</h2>
+        <p>Send your project details and the Cedonia team will follow up within a few business days.</p>
+        <form class="signup" id="signup" novalidate>
+          <label for="name">Name</label>
+          <div class="field"><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name"></div>
+          <label for="email">Email</label>
+          <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></div>
+          <label for="msg">Project details</label>
+          <div class="field"><textarea id="msg" name="message" rows="4" placeholder="Part, material, quantity, deadline"></textarea></div>
+          <p class="files mono">Drawings and 3D models (STEP, STP, SLDPRT, STL, IPT, 3DXML, PRT, SAT) can be attached to the email.</p>
+          <button class="btn btn--red" type="submit"><span class="roll"><span data-text="Send to Cedonia">Send to Cedonia</span></span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-note" id="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="map" aria-label="Map">
+    <div class="map__frame">
+      <iframe title="Map showing Cedonia at 2405 Lucknow Drive, Mississauga" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?hl=en&amp;q=2405%20Lucknow%20Dr%20Mississauga+(Cedonia)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+      <p class="map__tag"><b>Cedonia Inc.</b>2405 Lucknow Drive, Mississauga</p>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Footer">
+    <div class="quote__frame">
+      <div class="quote__photo"><img src="/assets/quote.jpg" alt="" loading="lazy"></div>
+      <footer class="foot">
+        <span>© 2026 Cedonia Inc. All rights reserved. · 2405 Lucknow Drive, Mississauga, ON L5S 1H9</span>
+        <nav aria-label="Footer">
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/quality">Quality</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </footer>
+      <p class="giant display" aria-hidden="true"><span class="mask"><span class="line" id="giant">Cedonia</span></span></p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="/js/page.js"></script>
+<script src="/js/transition.js"></script>
+</body>
+</html>

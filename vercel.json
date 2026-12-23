@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Static site: nothing to install'",
+  "buildCommand": "echo 'Static site: nothing to build'",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/quote", "destination": "/contact#form", "permanent": false },
+    { "source": "/v2", "destination": "/", "permanent": false },
+    { "source": "/v2/:path*", "destination": "/", "permanent": false }
+  ]
+}

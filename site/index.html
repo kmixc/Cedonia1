@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cedonia — Custom CNC Machining &amp; Project Management, Mississauga</title>
 <meta name="description" content="Cedonia has delivered custom CNC machining and project management from Mississauga, Ontario since 1996. ISO 9001:2015 registered, CSA Z299.3 compliant.">
-<link rel="icon" href="/v2/assets/gear.png">
+<link rel="icon" href="/assets/gear.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
   // "motion" switches on the animated version; without it (no script,
   // reduced motion, or the libraries failing to load) the page is static.
+  try { sessionStorage.removeItem("ced-nav"); } catch {}
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('motion');
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -23,351 +24,7 @@
     }, 8000);
   }
 </script>
-<style>
-  :root {
-    --page: #e8e9eb;
-    --card: #f5f5f6;
-    --ink: #111317;
-    --mute: #565b63;
-    --line: rgba(17, 19, 23, 0.12);
-    --steel: #171a20;
-    --steel-2: #20242c;
-    --on-steel: #eceef1;
-    --on-steel-soft: #a9afb9;
-    --red: #e0151f;       /* Cedonia's gear red, darkened a touch to read on grey */
-    --dot: #c6c9ce;
-    --sans: 'Geist', 'Segoe UI', system-ui, sans-serif;
-    --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', monospace;
-    --gap: clamp(8px, 0.9vw, 14px);
-    --margin: clamp(16px, 5vw, 88px);
-    --radius: clamp(16px, 1.6vw, 24px);
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; scrollbar-color: #8d929a var(--page); }
-  body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.5;
-    font-variant-numeric: tabular-nums;
-    overflow-x: clip;
-  }
-  h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
-  ul, ol { padding: 0; list-style: none; }
-  a { color: inherit; }
-  img, video { display: block; max-width: 100%; }
-  button, input, textarea { font: inherit; color: inherit; }
-  ::selection { background: var(--red); color: #fff; }
-  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-stopped { overflow: hidden; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .i { width: 1em; height: 1em; flex: none; }
-  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
-
-  .display { font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
-  .line { display: block; }
-  .mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-  .label { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-
-  .roll { display: inline-block; overflow: hidden; vertical-align: top; }
-  .roll > span { display: inline-block; position: relative; transition: transform 450ms var(--ease); }
-  .roll > span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
-  :is(a, button):hover .roll > span, :is(a, button):focus-visible .roll > span { transform: translateY(-100%); }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 12px 20px; border: 0; border-radius: 999px;
-    font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-    text-decoration: none; white-space: nowrap; cursor: pointer;
-    transition: background-color 250ms, color 250ms;
-  }
-  .btn--glass { background: rgba(23, 26, 32, 0.55); color: var(--on-steel); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
-  .btn--glass:hover { background: var(--on-steel); color: var(--ink); }
-  .btn--red { background: var(--red); color: #fff; }
-  .btn--red:hover { background: var(--on-steel); color: var(--ink); }
-
-  /* ---------- Preloader: the years are measured off ---------- */
-  .loader { display: none; }
-  .motion .loader {
-    position: fixed; inset: 0; z-index: 100;
-    display: grid; place-items: center;
-    background: var(--steel); color: var(--on-steel);
-    cursor: pointer;
-  }
-  .motion .loader__brand, .motion .loader__read { opacity: 0; }
-  .motion .ruler i { transform: scaleY(0); }
-  .loader__inner { width: min(560px, 84vw); display: grid; gap: 22px; }
-  .loader__brand { display: flex; align-items: center; gap: 14px; font-size: clamp(30px, 4vw, 48px); }
-  .loader__brand img { width: 1.05em; height: 1.05em; }
-  .ruler { position: relative; height: 34px; display: flex; justify-content: space-between; align-items: end; }
-  .ruler i { width: 1px; height: 9px; background: var(--on-steel-soft); transform-origin: bottom; }
-  .ruler i:nth-child(10n + 1) { height: 20px; background: var(--on-steel); }
-  .ruler__mark { position: absolute; left: 0; bottom: -6px; width: 2px; height: 40px; background: var(--red); }
-  .loader__read { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--on-steel-soft); }
-  .loader__read b { color: var(--on-steel); font-weight: 500; }
-
-  /* ---------- Header ---------- */
-  .top {
-    position: fixed; inset: 0 0 auto; z-index: 50;
-    display: flex; align-items: center; gap: 10px;
-    padding: calc(var(--gap) + 12px) calc(var(--gap) + 12px) 0;
-    pointer-events: none;
-    transition: transform 500ms var(--ease);
-  }
-  .top > * { pointer-events: auto; }
-  .top.is-past .mark, .top.is-past .nav, .top.is-past .top__cta, .top.is-past .menu-toggle { background-color: rgba(23, 26, 32, 0.84); }
-  .top.is-past .top__cta:hover { background-color: var(--on-steel); }
-  /* Without the motion layer the header never hides, so it always needs the darker glass. */
-  html:not(.motion) .top :is(.mark, .nav, .top__cta, .menu-toggle) { background-color: rgba(23, 26, 32, 0.84); }
-  html:not(.motion) .top .top__cta:hover { background-color: var(--on-steel); }
-  .top.is-hidden:not(:focus-within) { transform: translateY(-130%); }
-  .mark { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: rgba(23, 26, 32, 0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background-color 250ms; }
-  .mark img { width: 30px; height: 30px; transition: transform 700ms var(--ease); }
-  .mark:hover img { transform: rotate(45deg); }
-  .nav { display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(23, 26, 32, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
-  .nav a { padding: 9px 16px; border-radius: 999px; color: var(--on-steel); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background-color 250ms, color 250ms; }
-  .nav a:hover, .nav a:focus-visible { background: var(--on-steel); color: var(--ink); }
-  .top__cta { margin-left: auto; padding-block: 15px; }
-  .menu-toggle { display: none; }
-  .nav__quote { display: none; }
-
-  /* ---------- Hero ---------- */
-  .hero { padding: var(--gap); }
-  .hero__frame {
-    position: relative;
-    height: clamp(560px, calc(100svh - 2 * var(--gap)), 980px);
-    border-radius: var(--radius); overflow: hidden; isolation: isolate;
-    background: var(--steel-2); color: #fff;
-  }
-  .hero__media { position: absolute; inset: 0; z-index: -2; }
-  .hero__media video { width: 100%; height: 100%; object-fit: cover; filter: blur(5px) saturate(0.8); transform: scale(1.06); }
-  .hero__frame::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 16, 21, 0.8) 0%, rgba(14, 16, 21, 0.5) 55%, rgba(14, 16, 21, 0.32) 100%), linear-gradient(180deg, rgba(14, 16, 21, 0.4) 0%, rgba(14, 16, 21, 0) 30%, rgba(14, 16, 21, 0.6) 100%); }
-  .hero__copy { position: absolute; left: clamp(20px, 5.2vw, 88px); right: clamp(20px, 5.2vw, 88px); top: 50%; transform: translateY(-46%); }
-  .hero h1 { font-size: clamp(40px, 6vw, 88px); max-width: 17ch; }
-  .hero__lede { max-width: 40ch; margin-top: clamp(28px, 3.4vw, 52px); font-size: clamp(15px, 1.1vw, 17px); font-weight: 300; color: #dfe2e7; }
-  .hero__foot { position: absolute; left: clamp(20px, 5.2vw, 88px); right: clamp(20px, 5.2vw, 88px); bottom: clamp(22px, 3vw, 44px); display: flex; justify-content: space-between; align-items: end; gap: 20px; }
-  .hero__spec { display: flex; gap: 22px; font-size: 12px; color: #c4c9d1; }
-  .hero__spec span::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--red); vertical-align: 1px; }
-  .hero__word { font-size: clamp(30px, 3vw, 46px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
-
-  /* ---------- Figures ---------- */
-  .figures { padding: clamp(80px, 10vw, 160px) var(--margin) clamp(64px, 8vw, 120px); }
-  .figures h2 { font-size: clamp(38px, 5.2vw, 80px); }
-  .figures__lede { max-width: 48ch; margin-top: 22px; color: var(--mute); }
-  .stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 72px); }
-  .stat { display: grid; grid-template-rows: auto 1fr; gap: 28px; min-height: clamp(170px, 14vw, 220px); padding: clamp(18px, 1.8vw, 26px); border-radius: var(--radius); background: var(--card); box-shadow: 0 1px 2px rgba(17, 19, 23, 0.04), 0 10px 30px -18px rgba(17, 19, 23, 0.18); }
-  .stat__head { display: flex; justify-content: space-between; align-items: start; gap: 12px; color: var(--mute); }
-  .stat__head svg { width: 22px; height: 22px; color: var(--ink); }
-  .stat__num { align-self: end; display: flex; align-items: start; font-size: clamp(52px, 5.4vw, 88px); font-weight: 500; letter-spacing: -0.05em; line-height: 0.82; }
-  .stat__num small { font-size: 0.32em; letter-spacing: -0.02em; margin: 0.16em 0 0 0.12em; }
-  .plus { width: 0.34em; height: 0.34em; margin: -0.04em 0 0 0.04em; color: var(--red); flex: none; }
-
-  /* ---------- The gear under the figures ---------- */
-  .gear-wrap { position: relative; z-index: 1; margin: clamp(-96px, -5vw, -32px) calc(-1 * var(--margin)) 0; overflow: hidden; }
-  .gear { display: block; width: 100%; height: auto; }
-  .g-lines { fill: none; stroke: #cfd2d6; stroke-width: 1.4; }
-  .g-cross { fill: none; stroke: #b9bdc3; stroke-width: 1.4; }
-  .g-ring { fill: #c3c6cb; fill-rule: evenodd; }
-  .g-ring.is-lit { fill: color-mix(in srgb, var(--red) calc(var(--lit, 1) * 100%), #c3c6cb); }
-  .tooth { fill: #c3c6cb; }
-  .tooth.is-lit { fill: color-mix(in srgb, var(--red) calc(var(--lit, 1) * 100%), #c3c6cb); }
-  .tooth.is-lit.is-hl { fill: var(--ink); }
-  .g-label { font-family: var(--mono); font-size: 17px; fill: var(--mute); letter-spacing: 0.04em; text-transform: uppercase; }
-  .g-label.is-hl { fill: var(--ink); }
-  .plant__dot { fill: #fff; stroke: rgba(17, 19, 23, 0.25); stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(17, 19, 23, 0.3)); }
-  .plant__ping { fill: none; stroke: var(--red); stroke-width: 2.5; opacity: 0; }
-  .legend { position: absolute; z-index: 2; right: var(--margin); bottom: clamp(150px, 14vw, 220px); display: grid; gap: 8px; font-size: 13px; color: var(--ink); }
-  .legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .legend i { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
-  .legend i.ring { background: #fff; box-shadow: 0 0 0 1.5px rgba(17, 19, 23, 0.35) inset; }
-  .glass {
-    border-radius: var(--radius);
-    background: rgba(245, 245, 246, 0.62);
-    -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 20px 50px -30px rgba(17, 19, 23, 0.35);
-  }
-  .places { position: relative; z-index: 2; margin-top: clamp(-200px, -12vw, -90px); padding: clamp(22px, 2.6vw, 40px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 40px; }
-  .places h3 { font-size: clamp(28px, 2.8vw, 44px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
-  .places h3 + p { margin-top: 14px; font-size: 15px; color: var(--mute); max-width: 34ch; }
-  .places ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; align-content: start; }
-  .place { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; cursor: default; transition: color 200ms; }
-  .place i { align-self: start; margin-top: 0.55em; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--red); }
-  .place span small { margin-left: 8px; color: var(--mute); font-size: 12px; }
-  .place:hover { color: var(--red); }
-
-  /* ---------- Process: four steps, pinned on desktop ---------- */
-  .process { padding: var(--gap) var(--gap) 0; }
-  .proc { position: relative; border-radius: var(--radius); background: var(--steel); color: var(--on-steel); padding: clamp(28px, 4vw, 64px) clamp(20px, 3vw, 48px) clamp(28px, 3vw, 48px); overflow: hidden; }
-  .proc__head h2 { font-size: clamp(38px, 5.2vw, 80px); }
-  .proc__head p { max-width: 40ch; margin-top: 18px; color: var(--on-steel-soft); }
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(36px, 4vw, 56px); }
-  .step { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: calc(var(--radius) - 6px); background: var(--steel-2); overflow: hidden; }
-  .step__photo { position: relative; height: 230px; overflow: hidden; }
-  .step__photo img { width: 100%; height: 100%; object-fit: cover; }
-  .step__body { display: grid; gap: 10px; align-content: start; padding: 18px 20px 22px; }
-  .step__n { color: var(--on-steel-soft); font-size: 12px; }
-  .step h3 { font-size: clamp(26px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .step p { font-size: 15px; line-height: 1.45; color: var(--on-steel-soft); max-width: 44ch; }
-  .step__tol { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(236, 238, 241, 0.14); font-size: 13px; color: var(--on-steel-soft); }
-  .step__tol b { color: var(--on-steel); font-weight: 500; font-size: 17px; }
-  .gauge { display: none; }
-
-  .proc.is-stacked { height: calc(100svh - 2 * var(--gap)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4vw, 64px); padding-bottom: clamp(20px, 2.4vw, 36px); }
-  .proc.is-stacked .proc__head { grid-column: 1; }
-  .proc.is-stacked .steps { grid-column: 2; grid-row: 1 / span 2; position: relative; display: block; margin: 0; }
-  .proc.is-stacked .step { position: absolute; inset: 0; display: block; }
-  .proc.is-stacked .step__photo { position: absolute; inset: 0; height: auto; }
-  .proc.is-stacked .step__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 16, 21, 0) 40%, rgba(14, 16, 21, 0.85) 100%); }
-  .proc.is-stacked .step__body { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(20px, 2.4vw, 36px); }
-  .proc.is-stacked .step p { color: #d3d7dd; }
-  .proc.is-stacked .step__tol { display: none; }
-  .proc.is-stacked .gauge { grid-column: 1; grid-row: 2; align-self: end; display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 2.4vw, 36px); align-items: stretch; }
-  .gauge__ruler { position: relative; width: 22px; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
-  .gauge__ruler i { width: 9px; height: 1px; background: var(--on-steel-soft); }
-  .gauge__ruler i:nth-child(5n + 1) { width: 18px; background: var(--on-steel); }
-  .gauge__mark { position: absolute; left: -4px; top: 0; width: 26px; height: 2px; margin-top: -1px; background: var(--red); }
-  .gauge__steps { display: grid; gap: 6px; margin-bottom: 26px; font-size: 13px; }
-  .gauge__steps li { display: flex; gap: 12px; color: var(--on-steel-soft); opacity: 0.45; transition: opacity 300ms, color 300ms; }
-  .gauge__steps li.is-on { opacity: 1; color: var(--on-steel); }
-  .gauge__label { font-size: 12px; color: var(--on-steel-soft); }
-  .gauge__value { display: block; overflow: hidden; margin-top: 6px; font-size: clamp(44px, 4.6vw, 76px); font-weight: 400; letter-spacing: -0.04em; line-height: 1.05; }
-  .gauge__value span { display: inline-block; }
-
-  /* ---------- Equipment: a sideways row ---------- */
-  .sectors { padding: clamp(64px, 8vw, 120px) 0 clamp(48px, 6vw, 96px); }
-  .sectors__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding: 0 var(--margin); }
-  .sectors h2 { font-size: clamp(38px, 5.2vw, 80px); }
-  .sectors__head p { max-width: 36ch; color: var(--mute); }
-  .row { margin-top: clamp(36px, 4vw, 56px); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margin); cursor: grab; }
-  .row::-webkit-scrollbar { display: none; }
-  .row.is-dragging { scroll-snap-type: none; user-select: none; cursor: grabbing; }
-  .row__track { display: flex; gap: 12px; width: max-content; padding: 0 var(--margin); }
-  .mach { scroll-snap-align: start; flex: none; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; width: clamp(270px, 23vw, 340px); min-height: 330px; padding: 22px 22px 20px; border-radius: var(--radius); background: var(--card); box-shadow: 0 1px 2px rgba(17, 19, 23, 0.04); transition: background-color 300ms, color 300ms, transform 500ms var(--ease); }
-  .mach:hover { background: var(--steel); color: var(--on-steel); transform: translateY(-4px); }
-  .mach:hover .mach__type, .mach:hover .mach__axes, .mach:hover .bar span { color: var(--on-steel-soft); }
-  .mach:hover .bar i { background: rgba(236, 238, 241, 0.16); }
-  .mach__top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .mach__type { font-size: 12px; color: var(--mute); letter-spacing: 0.06em; text-transform: uppercase; transition: color 300ms; }
-  .mach__qty { font-size: 13px; color: var(--red); }
-  .mach h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-  .mach h3 small { display: block; margin-top: 6px; font-size: 15px; font-weight: 400; letter-spacing: -0.01em; }
-  .bars { display: grid; gap: 9px; align-self: end; }
-  .bar { display: grid; grid-template-columns: 22px 1fr 58px; align-items: center; gap: 10px; font-size: 12px; }
-  .bar span { color: var(--mute); transition: color 300ms; }
-  .bar span:last-child { text-align: right; color: inherit; }
-  .bar i { position: relative; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; transition: background-color 300ms; }
-  .bar i b { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 4px; background: var(--red); transform-origin: left; }
-  .mach__axes { padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); transition: color 300ms; }
-  .row-bar { position: relative; height: 2px; max-width: 280px; margin: 28px var(--margin) 0; background: var(--line); overflow: hidden; }
-  .row-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 20%; background: var(--red); }
-
-  /* ---------- Clients: a ticker the scroll drives ---------- */
-  .clients { padding: clamp(32px, 4vw, 64px) 0 clamp(72px, 9vw, 140px); overflow: hidden; }
-  .clients__label { padding: 0 var(--margin); color: var(--mute); }
-  .ticker { display: flex; gap: clamp(28px, 3vw, 56px); width: max-content; margin-top: 22px; padding-left: var(--margin); }
-  .client { display: flex; align-items: baseline; gap: clamp(28px, 3vw, 56px); white-space: nowrap; }
-  .client b { font-size: clamp(36px, 4.4vw, 68px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.05; }
-  .client small { display: block; font-size: 12px; font-family: var(--mono); color: var(--mute); letter-spacing: 0; }
-  .client::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--red); align-self: center; }
-  /* Without the scroll-driven ticker, the names wrap instead. */
-  html:not(.motion) .ticker { flex-wrap: wrap; width: auto; gap: 20px 40px; padding-right: var(--margin); }
-
-  /* ---------- Quality ---------- */
-  .quality { padding: 0 var(--gap) var(--gap); }
-  .qual { position: relative; border-radius: var(--radius); overflow: hidden; isolation: isolate; background: var(--steel); color: var(--on-steel); padding: clamp(48px, 7vw, 120px) clamp(20px, 5vw, 88px) clamp(28px, 4vw, 64px); }
-  .qual__media { position: absolute; inset: 0 0 auto 0; height: min(100%, 900px); z-index: -1; overflow: hidden; }
-  .qual__media video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
-  .qual__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 16, 21, 0.92) 0%, rgba(14, 16, 21, 0.62) 55%, rgba(14, 16, 21, 0.3) 100%), linear-gradient(180deg, rgba(23, 26, 32, 0) 55%, var(--steel) 100%); }
-  .qual h2 { font-size: clamp(40px, 6vw, 96px); max-width: 13ch; }
-  .qual__lede { max-width: 44ch; margin-top: clamp(22px, 2.4vw, 36px); color: #d3d7dd; }
-  .checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: clamp(48px, 6vw, 96px); }
-  .check { padding: 22px 22px 24px; border-radius: calc(var(--radius) - 4px); background: rgba(236, 238, 241, 0.07); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(236, 238, 241, 0.1) inset; }
-  .check .mono { font-size: 12px; color: #ff6b70; }
-  .check h3 { margin-top: 26px; font-size: 22px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
-  .check p { margin-top: 10px; font-size: 15px; color: var(--on-steel-soft); }
-  .certs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; font-size: 13px; color: var(--on-steel-soft); }
-  .certs img { height: 54px; width: auto; padding: 8px 12px; border-radius: 12px; background: #fff; }
-  .certs .mono b { color: var(--on-steel); font-weight: 500; }
-  .words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(56px, 7vw, 110px); }
-  .word { display: grid; align-content: space-between; gap: 28px; padding: clamp(22px, 2.4vw, 36px); border-radius: calc(var(--radius) - 4px); background: var(--steel-2); }
-  .word blockquote { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; letter-spacing: -0.015em; }
-  .word blockquote::before { content: '“'; display: block; height: 0.5em; margin-bottom: 8px; font-size: 64px; line-height: 0.8; color: var(--red); }
-  .word figcaption { font-size: 14px; color: var(--on-steel-soft); }
-  .word figcaption b { display: block; color: var(--on-steel); font-weight: 500; }
-
-  /* ---------- Quote and footer ---------- */
-  .quote { padding: 0 var(--gap) var(--gap); }
-  .quote__frame { position: relative; border-radius: var(--radius); overflow: hidden; isolation: isolate; background: var(--steel); color: var(--on-steel); padding: clamp(48px, 7vw, 120px) clamp(20px, 5vw, 88px) clamp(28px, 3vw, 48px); }
-  .quote__photo { position: absolute; inset: 0 0 auto; height: 100%; z-index: -1; }
-  .quote__photo img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(0.75); transform: scale(1.04); }
-  .quote__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 16, 21, 0.92) 0%, rgba(14, 16, 21, 0.68) 60%, rgba(14, 16, 21, 0.5) 100%); }
-  .quote h2 { font-size: clamp(40px, 6vw, 96px); max-width: 14ch; }
-  .quote__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: start; margin-top: clamp(36px, 4vw, 64px); }
-  .contact { display: grid; gap: 4px; }
-  .contact > p { max-width: 42ch; margin-bottom: 22px; color: #d3d7dd; }
-  .contact a, .contact address { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(236, 238, 241, 0.16); font-style: normal; text-decoration: none; font-size: clamp(17px, 1.4vw, 22px); letter-spacing: -0.02em; transition: color 250ms, padding 450ms var(--ease); }
-  .contact a:hover { color: var(--red); padding-left: 10px; }
-  .contact .mono { font-size: 12px; color: var(--on-steel-soft); letter-spacing: 0; }
-  .signup { display: grid; gap: 10px; }
-  .signup label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-steel-soft); }
-  .field { padding: 6px; border-radius: 22px; background: rgba(236, 238, 241, 0.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(236, 238, 241, 0.22) inset; transition: box-shadow 250ms; }
-  .field:focus-within { box-shadow: 0 0 0 1.5px var(--on-steel) inset; }
-  .field input, .field textarea { display: block; width: 100%; min-height: 44px; padding: 10px 16px; border: 0; background: transparent; color: var(--on-steel); caret-color: var(--red); resize: vertical; }
-  .field textarea { min-height: 96px; }
-  .field ::placeholder { color: var(--on-steel-soft); }
-  .field :focus { outline: none; }
-  .signup .btn { justify-self: start; margin-top: 6px; padding: 15px 22px; }
-  .form-note { min-height: 1.5em; font-size: 14px; color: var(--on-steel-soft); }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 110px); padding-top: 20px; border-top: 1px solid rgba(236, 238, 241, 0.16); font-size: 13px; color: var(--on-steel-soft); }
-  .foot nav { display: flex; gap: 4px; flex-wrap: wrap; }
-  .foot nav a { padding: 7px 12px; border-radius: 999px; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; color: var(--on-steel); transition: background-color 250ms, color 250ms; }
-  .foot nav a:hover, .foot nav a:focus-visible { background: var(--on-steel); color: var(--ink); }
-  .giant { margin-top: clamp(28px, 4vw, 56px); font-size: 19.6vw; font-weight: 500; letter-spacing: -0.06em; line-height: 0.74; white-space: nowrap; color: var(--on-steel); }
-  .giant .mask { padding-bottom: 0.02em; }
-
-  @media (max-width: 899px) {
-    .top { padding: calc(var(--gap) + 8px) calc(var(--gap) + 8px) 0; }
-    .top .nav, .top__cta { display: none; }
-    .menu-toggle { display: block; margin-left: auto; padding: 14px 20px; border: 0; border-radius: 999px; background: rgba(23, 26, 32, 0.6); color: var(--on-steel); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
-    .top.open { flex-wrap: wrap; }
-    .top.open .nav { display: grid; order: 3; width: 100%; padding: 10px; border-radius: 22px; background: rgba(23, 26, 32, 0.86); }
-    .top.open .nav a { padding: 12px 14px; font-size: 14px; }
-    .top.open .nav .nav__quote { display: block; margin-top: 6px; background: var(--red); color: #fff; text-align: center; }
-    .hero__frame { height: max(600px, calc(100svh - 2 * var(--gap))); display: flex; flex-direction: column; justify-content: flex-end; gap: 32px; padding: 96px 20px 24px; }
-    .hero__media video { object-position: 60% 50%; }
-    .hero__copy, .hero__foot { position: static; transform: none; }
-    .hero__foot { flex-direction: column; align-items: start; }
-    .hero__spec { flex-wrap: wrap; gap: 8px 16px; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .stat { min-height: 150px; gap: 20px; padding: 16px; }
-    .stat__head .label { font-size: 11px; }
-    .stat__head svg { display: none; }
-    .stat__num { font-size: clamp(36px, 10.5vw, 60px); }
-    .gear-wrap { margin-top: 8px; }
-    .gear { width: 150%; margin-left: -25%; }
-    .g-label { display: none; }
-    .legend { position: static; margin: 4px 0 0; display: flex; gap: 18px; padding: 0 var(--margin); }
-    .places { margin-top: 18px; grid-template-columns: minmax(0, 1fr); }
-    .proc { padding-inline: 0; }
-    .proc__head { padding-inline: 20px; }
-    .steps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .steps::-webkit-scrollbar { display: none; }
-    .step { flex: none; width: 80vw; scroll-snap-align: start; }
-    .step__photo { height: 200px; }
-    .checks, .words { grid-template-columns: minmax(0, 1fr); }
-    .quote__grid { grid-template-columns: minmax(0, 1fr); }
-    .signup .btn { justify-self: stretch; justify-content: center; }
-    .foot { flex-direction: column; align-items: start; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
-  }
-</style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -375,21 +32,23 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="3.2"/></symbol>
 </svg>
 
+<div class="wipe" id="wipe" aria-hidden="true"><img src="/assets/gear.png" alt=""></div>
+
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__inner">
-    <p class="loader__brand display"><img src="/v2/assets/gear.png" alt="" id="loader-gear">Cedonia</p>
+    <p class="loader__brand display"><img src="/assets/gear.png" alt="" id="loader-gear">Cedonia</p>
     <div class="ruler" id="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="ruler__mark" id="ruler-mark"></b></div>
     <p class="loader__read"><span id="loader-label">Mississauga, Ontario</span><span class="mono">Est. <b id="loader-num">1996</b></span></p>
   </div>
 </div>
 
 <header class="top" id="top">
-  <a class="mark" href="#main" aria-label="Cedonia, back to top"><img src="/v2/assets/gear.png" alt=""></a>
+  <a class="mark" href="#main" aria-label="Cedonia, back to top"><img src="/assets/gear.png" alt=""></a>
   <nav class="nav" aria-label="Main">
-    <a href="#company">Company</a>
-    <a href="#process">Capabilities</a>
-    <a href="#equipment">Equipment</a>
-    <a href="#quality">Quality</a>
+    <a href="/about">About</a>
+    <a href="/services">Services</a>
+    <a href="/quality">Quality</a>
+    <a href="/contact">Contact</a>
     <a class="nav__quote" href="#quote">Get a quote</a>
   </nav>
   <a class="btn btn--glass top__cta" href="#quote"><span class="roll"><span data-text="Get a quote">Get a quote</span></span></a>
@@ -400,7 +59,7 @@
   <section class="hero" aria-label="Introduction">
     <div class="hero__frame" id="hero-frame">
       <div class="hero__media" id="hero-media">
-        <video id="hero-video" src="/v2/assets/hero.mp4" poster="/v2/assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <video id="hero-video" src="/assets/hero.mp4" poster="/assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       </div>
       <div class="hero__copy">
         <h1 class="display" id="hero-title">
@@ -495,6 +154,7 @@
       <div class="proc__head">
         <h2 class="display" id="process-title"><span class="mask"><span class="line rise">From drawing</span></span><span class="mask"><span class="line rise">to delivery</span></span></h2>
         <p>Programming, machining, inspection and finishing under one roof in Mississauga, with our machines and staff available to you 24/7.</p>
+        <a class="more" href="/services"><span class="roll"><span data-text="All services">All services</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="gauge" aria-hidden="true">
         <div class="gauge__ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="gauge__mark" id="gauge-mark"></b></div>
@@ -506,19 +166,19 @@
       </div>
       <ol class="steps" id="steps">
         <li class="step">
-          <div class="step__photo"><img src="/v2/assets/step-program.jpg" alt="A machinist's hand on the control panel of a CNC machining centre" loading="lazy"></div>
+          <div class="step__photo"><img src="/assets/step-program.jpg" alt="A machinist's hand on the control panel of a CNC machining centre" loading="lazy"></div>
           <div class="step__body"><p class="step__n mono">01 / 04</p><h3>Program</h3><p>Drawings and 3D models are programmed in-house on CAD/CAM, and our technicians help choose the design that is simplest to make.</p><p class="step__tol mono"><span>Milling</span><b>2 to 5 axis</b></p></div>
         </li>
         <li class="step">
-          <div class="step__photo"><img src="/v2/assets/step-machine.jpg" alt="Coolant spraying over a part held on the rotary table of a five-axis machine" loading="lazy"></div>
+          <div class="step__photo"><img src="/assets/step-machine.jpg" alt="Coolant spraying over a part held on the rotary table of a five-axis machine" loading="lazy"></div>
           <div class="step__body"><p class="step__n mono">02 / 04</p><h3>Machine</h3><p>CNC turning and milling, sink and wire EDM, and conventional turning, milling, grinding, boring, drilling and MIG/TIG welding.</p><p class="step__tol mono"><span>CNC &amp; EDM machines</span><b>16</b></p></div>
         </li>
         <li class="step">
-          <div class="step__photo"><img src="/v2/assets/step-inspect.jpg" alt="A CMM probe touching a machined aluminium housing" loading="lazy"></div>
+          <div class="step__photo"><img src="/assets/step-inspect.jpg" alt="A CMM probe touching a machined aluminium housing" loading="lazy"></div>
           <div class="step__body"><p class="step__n mono">03 / 04</p><h3>Inspect</h3><p>Every order is inspected when it comes in, during production and after it, and measured on ZEISS Contura and Duramax CMMs.</p><p class="step__tol mono"><span>Inspection stages</span><b>3</b></p></div>
         </li>
         <li class="step">
-          <div class="step__photo"><img src="/v2/assets/step-deliver.jpg" alt="A finished part clamped in a vise on the machine table" loading="lazy"></div>
+          <div class="step__photo"><img src="/assets/step-deliver.jpg" alt="A tray of finished impellers laid out in rows beside a digital caliper" loading="lazy"></div>
           <div class="step__body"><p class="step__n mono">04 / 04</p><h3>Deliver</h3><p>Standard requirements ship in 1 to 4 weeks, with rush jobs taken on when possible. Heat treatment, laser engraving, anodizing, plating and passivation can be added.</p><p class="step__tol mono"><span>Standard lead time</span><b>1–4 weeks</b></p></div>
         </li>
       </ol>
@@ -551,17 +211,18 @@
 
   <section class="quality" id="quality" aria-labelledby="quality-title">
     <div class="qual">
-      <div class="qual__media"><video id="qual-video" src="/v2/assets/inspect.mp4" poster="/v2/assets/inspect-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="qual__media"><video id="qual-video" src="/assets/inspect.mp4" poster="/assets/inspect-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
       <h2 class="display" id="quality-title"><span class="mask"><span class="line rise">Inspection is</span></span><span class="mask"><span class="line rise">a way of life</span></span></h2>
       <p class="qual__lede">We will never supply parts or products that we are not willing to buy ourselves. Every order passes through exacting quality control before it leaves the building.</p>
+      <a class="more" href="/quality"><span class="roll"><span data-text="Our quality system">Our quality system</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <div class="checks">
         <div class="check"><p class="mono">01 · Every stage</p><h3>Inspected three times</h3><p>A formal inspection at the incoming order stage, in process, and after production.</p></div>
         <div class="check"><p class="mono">02 · Measurement</p><h3>ZEISS CMMs</h3><p>Finished parts are checked on ZEISS Contura and Duramax coordinate measuring machines.</p></div>
         <div class="check"><p class="mono">03 · Upkeep</p><h3>Calibrated machines</h3><p>A maintenance and calibration programme keeps every machine performing to its specification.</p></div>
       </div>
       <div class="certs">
-        <img src="/v2/assets/intertek_2025.png" alt="Intertek ISO 9001:2015 certification mark">
-        <img src="/v2/assets/cgp.png" alt="Canada Controlled Goods Program registered">
+        <img src="/assets/intertek_2025.png" alt="Intertek ISO 9001:2015 certification mark">
+        <img src="/assets/cgp.png" alt="Canada Controlled Goods Program registered">
         <p class="mono"><b>ISO 9001:2015</b> registered · <b>CSA Z299.3</b> compliant · <b>CGP</b> registered</p>
       </div>
       <div class="words">
@@ -579,7 +240,7 @@
 
   <section class="quote" id="quote" aria-labelledby="quote-title">
     <div class="quote__frame">
-      <div class="quote__photo"><img src="/v2/assets/quote.jpg" alt="" loading="lazy"></div>
+      <div class="quote__photo"><img src="/assets/quote.jpg" alt="" loading="lazy"></div>
       <h2 class="display" id="quote-title"><span class="mask"><span class="line rise">Send a drawing.</span></span><span class="mask"><span class="line rise">We'll take it from there.</span></span></h2>
       <div class="quote__grid">
         <div class="contact">
@@ -600,10 +261,10 @@
       <footer class="foot">
         <span>© 2026 Cedonia Inc. All rights reserved.</span>
         <nav aria-label="Footer">
-          <a href="#company">Company</a>
-          <a href="#process">Capabilities</a>
-          <a href="#equipment">Equipment</a>
-          <a href="#quality">Quality</a>
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/quality">Quality</a>
+          <a href="/contact">Contact</a>
         </nav>
       </footer>
       <p class="giant display" aria-hidden="true"><span class="mask"><span class="line" id="giant">Cedonia</span></span></p>
@@ -611,41 +272,7 @@
   </section>
 </main>
 
-<script>
-// The equipment list, as published by Cedonia. Travels in inches.
-const MACHINES = [
-  { qty: 2, type: '5-axis milling', name: 'DMU 100T', make: 'Deckel Maho', axes: 'Continuous 5 axis · C and B', t: { X: 40, Y: 28, Z: 28 } },
-  { qty: 1, type: '5-axis milling', name: 'DMU 85 monoBLOCK', make: 'Deckel Maho', axes: 'Continuous 5 axis · C and A', t: { X: 37, Y: 33.5, Z: 26 } },
-  { qty: 1, type: '5-axis milling', name: 'DMU 65 monoBLOCK', make: 'Deckel Maho', axes: 'Continuous 5 axis · C and A', t: { X: 29, Y: 25.5, Z: 22 } },
-  { qty: 1, type: '5-axis milling', name: 'DMU 60', make: 'Deckel Maho', axes: 'Continuous 5 axis · C and B', t: { X: 29, Y: 22, Z: 22 } },
-  { qty: 1, type: 'Vertical machining', name: 'VF6', make: 'Haas', axes: '+C axis', t: { X: 64, Y: 32, Z: 38 } },
-  { qty: 1, type: 'Vertical machining', name: 'VF5', make: 'Haas', axes: '+C axis', t: { X: 50, Y: 26, Z: 28 } },
-  { qty: 1, type: 'Vertical machining', name: 'VF4', make: 'Haas', axes: '+C axis', t: { X: 50, Y: 20, Z: 28 } },
-  { qty: 1, type: 'Turning / milling', name: '450M', make: 'Mazak', axes: '2+1 axis · 4.5 in bore', t: { 'Ø': 25, L: 40 } },
-  { qty: 1, type: 'Turning / milling', name: '200 MSY', make: 'Mazak', axes: '4 axis · Y axis and sub spindle', t: { 'Ø': 12 } },
-  { qty: 1, type: 'CNC lathe', name: 'Quick Turn 250', make: 'Mazak', axes: 'CNC turning', t: { 'Ø': 12, L: 25 } },
-  { qty: 1, type: 'CNC lathe', name: 'Fortune', make: 'Fortune', axes: 'Bar capacity 3.5 in', t: { 'Ø': 20, L: 50 } },
-  { qty: 1, type: 'Sink EDM', name: 'CNC Sink EDM', make: 'Charmilles', axes: 'CNC sink EDM', t: { X: 24, Y: 16, Z: 18 } },
-  { qty: 1, type: 'EDM drill', name: 'CNC Drill 20', make: 'Agie Charmilles', axes: 'Hole drilling', t: { X: 16, Y: 10, Z: 14 } },
-  { qty: 1, type: 'Wire EDM', name: 'Classic 3', make: 'Agie', axes: 'CNC wire EDM', t: { X: 20, Y: 14, Z: 16.8 } },
-  { qty: 1, type: 'Wire EDM', name: 'Wire EDM', make: 'Sodick', axes: 'Wire EDM', t: { X: 20, Y: 14, Z: 13 } },
-  { qty: 1, type: 'CMM', name: 'Contura', make: 'ZEISS', axes: 'CNC coordinate measuring', t: { X: 28, Y: 40, Z: 23 } },
-  { qty: 1, type: 'CMM', name: 'Duramax', make: 'ZEISS', axes: 'CNC coordinate measuring', t: { X: 20, Y: 20, Z: 20 } },
-  { qty: 1, type: 'CMM', name: 'Manual CMM', make: 'Poli', axes: 'Manual coordinate measuring', t: { X: 28, Y: 30, Z: 18 } },
-  { qty: 2, type: 'Conventional lathe', name: 'Conventional lathes', make: 'Manual turning', axes: '24 in swing', t: { 'Ø': 24, L: 160 } },
-];
-(() => {
-  const track = document.getElementById('mach-track');
-  const scale = (k, v) => Math.min(100, (v / (k === 'L' ? 160 : 64)) * 100);
-  track.innerHTML = MACHINES.map((m) => `
-    <article class="mach">
-      <p class="mach__top"><span class="mach__type">${m.type}</span><span class="mach__qty mono">${m.qty}×</span></p>
-      <h3>${m.name}<small>${m.make}</small></h3>
-      <div class="bars">${Object.entries(m.t).map(([k, v]) => `<p class="bar mono"><span>${k}</span><i><b style="--w:${scale(k, v).toFixed(1)}%"></b></i><span>${v} in</span></p>`).join('')}</div>
-      <p class="mach__axes mono">${m.axes}</p>
-    </article>`).join('');
-})();
-</script>
+<script src="/js/equipment.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
@@ -1021,5 +648,6 @@ const MACHINES = [
   } catch (error) { staticFallback(error); } });
 })();
 </script>
+<script src="/js/transition.js"></script>
 </body>
 </html>
