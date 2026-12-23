@@ -197,16 +197,39 @@
   </section>
 
   <section class="clients" id="clients" aria-labelledby="clients-title">
-    <h2 class="display" id="clients-title"><span class="mask"><span class="line rise">Our clients</span></span></h2>
-    <ul class="logos">
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/candu.png" alt="Candu Energy Inc logo" width="495" height="201" loading="lazy"></div><p><small>Nuclear power</small><b>Candu Energy Inc</b></p></li>
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/field-aviation.png" alt="Field Aviation logo" width="333" height="119" loading="lazy"></div><p><small>Aircraft modifiers to the world</small><b>Field Aviation</b></p></li>
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/global-aerospace.png" alt="Global Aerospace logo" width="220" height="82" loading="lazy"></div><p><small>Leading provider of aircraft insurance</small><b>Global Aerospace</b></p></li>
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/opg.jpg" alt="Ontario Power Generation logo" width="900" height="356" loading="lazy"></div><p><small>Provincial electricity provider for Ontario</small><b>Ontario Power Generation</b></p></li>
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/magna.jpg" alt="Magna International Inc logo" width="1024" height="240" loading="lazy"></div><p><small>Canadian parts manufacturer for automakers</small><b>Magna International Inc</b></p></li>
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/pure-technologies.png" alt="Pure Technologies logo" width="1200" height="165" loading="lazy"></div><p><small>Expertise and patented technology-driven solutions</small><b>Pure Technologies</b></p></li>
-      <li class="logo"><div class="logo__card"><img src="/assets/clients/intero.png" alt="Intero Integrity Services logo" width="300" height="96" loading="lazy"></div><p><small>Inspection and industrial services specialist</small><b>Intero Integrity Services</b></p></li>
-    </ul>
+    <div class="clients__head">
+      <h2 class="display" id="clients-title"><span class="mask"><span class="line rise">Our clients</span></span></h2>
+      <p>The companies behind the industries we serve, from power stations to production lines.</p>
+    </div>
+    <div class="register" id="register">
+      <div class="reg">
+        <h3 class="reg__name label">Nuclear &amp; power</h3>
+        <ul class="reg__list">
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/candu.png" alt="" width="495" height="201" style="--w:190px" loading="lazy"></span><p><b>Candu Energy Inc</b><small>Nuclear power</small></p></li>
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/opg.jpg" alt="" width="900" height="356" style="--w:200px" loading="lazy"></span><p><b>Ontario Power Generation</b><small>Provincial electricity provider for Ontario</small></p></li>
+        </ul>
+      </div>
+      <div class="reg">
+        <h3 class="reg__name label">Aerospace</h3>
+        <ul class="reg__list">
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/field-aviation.png" alt="" width="333" height="119" style="--w:215px" loading="lazy"></span><p><b>Field Aviation</b><small>Aircraft modifiers to the world</small></p></li>
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/global-aerospace.png" alt="" width="220" height="82" style="--w:205px" loading="lazy"></span><p><b>Global Aerospace</b><small>Leading provider of aircraft insurance</small></p></li>
+        </ul>
+      </div>
+      <div class="reg">
+        <h3 class="reg__name label">Automotive</h3>
+        <ul class="reg__list">
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/magna.jpg" alt="" width="1024" height="240" style="--w:250px" loading="lazy"></span><p><b>Magna International Inc</b><small>Canadian parts manufacturer for automakers</small></p></li>
+        </ul>
+      </div>
+      <div class="reg">
+        <h3 class="reg__name label">Pipe inspection</h3>
+        <ul class="reg__list">
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/pure-technologies.png" alt="" width="1200" height="165" style="--w:290px" loading="lazy"></span><p><b>Pure Technologies</b><small>Expertise and patented technology-driven solutions</small></p></li>
+          <li class="cl"><span class="cl__logo"><img src="/assets/clients/intero.png" alt="" width="300" height="96" style="--w:200px" loading="lazy"></span><p><b>Intero Integrity Services</b><small>Inspection and industrial services specialist</small></p></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="quality" id="quality" aria-labelledby="quality-title">
@@ -437,7 +460,7 @@
     attempt(() => { header.classList.remove('is-hidden', 'is-past'); $('#main').inert = false; });
     attempt(() => root.classList.remove('lenis', 'lenis-stopped', 'lenis-smooth'));
     attempt(() => ScrollTrigger.getAll().forEach((st) => attempt(() => st.kill(true))));
-    attempt(() => gsap.set('.line, .hero__lede, #hero-foot, .top, #hero-media, #hero-media video, .stat .plus, .tooth, #g-ring, .g-label, .place, .plant, .plant__ping, #gear, #g-globe *, #g-cross, .step, .step img, #giant, .logo, .bar b', { clearProps: 'all' }));
+    attempt(() => gsap.set('.line, .hero__lede, #hero-foot, .top, #hero-media, #hero-media video, .stat .plus, .tooth, #g-ring, .g-label, .place, .plant, .plant__ping, #gear, #g-globe *, #g-cross, .step, .step img, #giant, .bar b', { clearProps: 'all' }));
     attempt(() => { $('#proc').classList.remove('is-stacked'); });
     attempt(() => $$('[data-count]').forEach((el) => { el.textContent = el.dataset.count + (el.dataset.suffix || ''); }));
   }
@@ -573,8 +596,8 @@
     // Equipment: each card's travel bars fill as the row arrives.
     gsap.from('.bar b', { scaleX: 0, duration: 1.2, stagger: 0.015, ease: 'expo.out', scrollTrigger: { trigger: '#row', start: 'top 80%' } });
 
-    // Clients: the logo cards rise in one after another.
-    gsap.from('.logo', { y: 40, autoAlpha: 0, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.logos', start: 'top 85%' } });
+    // Clients: the drafting lines draw, then the logos rise (in the CSS).
+    ScrollTrigger.create({ trigger: '#register', start: 'top 78%', once: true, onEnter: () => $('#register').classList.add('is-in') });
 
     // Quality: the checks and testimonials rise in.
     gsap.from('.check, .word', { y: 40, autoAlpha: 0, duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.checks', start: 'top 85%' } });
